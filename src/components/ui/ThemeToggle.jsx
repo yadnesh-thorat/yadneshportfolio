@@ -5,11 +5,16 @@ const ThemeToggle = () => {
   const [isLight, setIsLight] = useState(false);
 
   useEffect(() => {
-    // Check local storage or system preference on mount
     const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light') {
+    const prefersLight = window.matchMedia?.('(prefers-color-scheme: light)').matches;
+    const shouldBeLight = savedTheme ? savedTheme === 'light' : prefersLight;
+
+    if (shouldBeLight) {
       setIsLight(true);
       document.documentElement.classList.add('light');
+    } else {
+      setIsLight(false);
+      document.documentElement.classList.remove('light');
     }
   }, []);
 
@@ -27,15 +32,13 @@ const ThemeToggle = () => {
 
   return (
     <button
+      type="button"
       onClick={toggleTheme}
-      className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-muted hover:text-primary hover:bg-white/10 transition-all active:scale-95 group"
-      aria-label="Toggle Theme"
+      className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[var(--color-pill-bg)] border border-border text-muted hover:text-foreground hover:border-primary/30 transition-colors active:scale-95"
+      aria-label={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
+      title={isLight ? 'Switch to dark mode' : 'Switch to light mode'}
     >
-      {isLight ? (
-        <Moon size={20} className="group-hover:rotate-12 transition-transform" />
-      ) : (
-        <Sun size={20} className="group-hover:rotate-45 transition-transform" />
-      )}
+      {isLight ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
     </button>
   );
 };

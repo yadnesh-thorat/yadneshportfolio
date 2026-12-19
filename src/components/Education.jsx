@@ -1,67 +1,56 @@
 import React from 'react';
-import { GraduationCap, Award, BookOpen } from 'lucide-react';
-import AnimatedSection from './ui/AnimatedSection';
-import GlassCard from './ui/GlassCard';
-import GradientText from './ui/GradientText';
 
 const Education = () => {
   const education = [
     {
       degree: 'B.E. Information Technology',
       institution: 'JSPM Bhivarabai Sawant Institute of Technology And Research, Wagholi Pune',
-      period: '2022-2026',
+      period: '2022 – 2026',
       score: '8.70 CGPA',
-      icon: <GraduationCap size={24} className="text-secondary" />
     },
     {
       degree: 'Higher Secondary (Science)',
-      institution: 'Dr. Chandrabhanu Sonvane Junior College Latur',
+      institution: 'Dr. Chandrabhanu Sonvane Junior College, Latur',
       period: '2022',
       score: '77.50%',
-      icon: <BookOpen size={24} className="text-primary" />
     },
     {
       degree: 'SSC (10th Standard)',
-      institution: 'Shri Mukteshwar Vidyalaya Ausa',
+      institution: 'Shri Mukteshwar Vidyalaya, Ausa',
       period: '2020',
       score: '88.40%',
-      icon: <Award size={24} className="text-accent" />
     },
   ];
 
   return (
-    <section id="education" className="py-24 bg-background relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <AnimatedSection className="mb-16">
-          <h2 className="text-3xl font-black mb-4 uppercase tracking-tighter">
-            Academic <GradientText>Backbone</GradientText>
-          </h2>
-          <div className="h-1 w-20 bg-primary/50" />
-        </AnimatedSection>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {education.map((edu, index) => (
-            <AnimatedSection
-              key={index}
-              delay={index * 0.1}
-            >
-              <GlassCard className="p-8 h-full flex flex-col justify-between hover:border-white/20 transition-all group">
-                <div>
-                   <div className="w-12 h-12 rounded-xl bg-background border border-white/5 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                    {edu.icon}
-                  </div>
-                  <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors leading-tight">{edu.degree}</h3>
-                  <p className="text-muted text-xs font-medium mb-8 leading-relaxed italic">{edu.institution}</p>
-                </div>
-                
-                <div className="pt-6 border-t border-white/5 flex items-center justify-between">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-muted/50">{edu.period}</span>
-                  <span className="text-sm font-black text-white px-3 py-1 bg-white/5 rounded-lg border border-white/10">{edu.score}</span>
-                </div>
-              </GlassCard>
-            </AnimatedSection>
-          ))}
-        </div>
+    <section
+      id="education"
+      className="mx-auto max-w-[1200px] px-5 sm:px-8 pt-20 sm:pt-24 pb-16 sm:pb-20 border-b border-[var(--line)]"
+    >
+      <h2 className="heading-section text-[var(--ink)] mb-8">
+        Academic Backbone
+      </h2>
+
+      <div className="divide-y divide-[var(--line)] border-t border-b border-[var(--line)]">
+        {education.map((edu) => (
+          <div
+            key={edu.degree}
+            className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 py-5 items-baseline"
+          >
+            <div className="md:col-span-4 text-[18px] font-bold text-[var(--ink)]">
+              {edu.degree}
+            </div>
+            <div className="md:col-span-5 text-body text-[var(--muted)]">
+              {edu.institution}
+            </div>
+            <div className="md:col-span-1 text-small tabular-nums text-[var(--muted)]">
+              {edu.period}
+            </div>
+            <div className="md:col-span-2 md:text-right text-[16px] font-semibold tabular-nums text-[var(--ink)]">
+              {edu.score}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
