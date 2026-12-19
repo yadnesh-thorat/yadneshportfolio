@@ -1,101 +1,122 @@
-import React, { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Menu, X, Github, Linkedin, Mail } from 'lucide-react';
+import { cn } from '../lib/utils';
+import GradientText from './ui/GradientText';
+import ThemeToggle from './ui/ThemeToggle';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const navLinks = [
-    { name: 'Arsenal', href: '#arsenal' },
-    { name: 'Milestones', href: '#milestones' },
-    { name: 'Innovations', href: '#innovations' },
-    { name: 'Education', href: '#education' },
+    { name: 'About', href: '#about' },
+    { name: 'Skills', href: '#skills' },
+    { name: 'Experience', href: '#experience' },
+    { name: 'Projects', href: '#projects' },
     { name: 'Contact', href: '#contact' },
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[rgba(234,238,244,0.92)] backdrop-blur-md">
-      <nav
-        aria-label="Primary"
-        className="mx-auto flex max-w-[1200px] items-center justify-between px-5 sm:px-8 h-16"
-      >
-        <a
-          href="#top"
-          className="inline-flex items-center gap-3 min-h-[44px] pr-2 rounded-[6px]"
-          aria-label="Yadneshwar Thorat, back to top"
-        >
-          <span
-            className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] text-white text-sm font-bold tracking-tight"
-            style={{ backgroundColor: 'var(--logo-violet)' }}
-          >
+    <nav 
+      className={cn(
+        "fixed top-0 left-0 w-full z-50 transition-all duration-500",
+        scrolled 
+          ? "bg-background/80 backdrop-blur-md border-b border-white/5 py-4" 
+          : "bg-transparent py-6"
+      )}
+    >
+      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+        <a href="#" className="flex items-center gap-2 group">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-bold text-xl group-hover:scale-110 transition-transform">
             YT
-          </span>
-          <span className="text-[16px] font-bold tracking-tight text-[var(--ink)]">
-            Yadneshwar Thorat
+          </div>
+          <span className="text-xl font-bold tracking-tight hidden sm:block">
+            Yadneshwar<span className="text-primary">.</span>
           </span>
         </a>
-
-        {/* Desktop Links */}
+        
+        {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-1">
           {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="min-h-[44px] px-3.5 inline-flex items-center text-[14px] font-medium text-[var(--muted)] hover:text-[var(--ink)] rounded-[6px] transition-[color] duration-150"
+            <a 
+              key={link.name} 
+              href={link.href} 
+              className="px-4 py-2 text-sm font-medium text-muted hover:text-foreground transition-colors relative group"
             >
               {link.name}
+              <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform" />
             </a>
           ))}
-          <a
-            href="https://github.com/yadnesh-thorat"
-            target="_blank"
-            rel="noreferrer"
-            className="ml-2 min-h-[44px] px-3.5 inline-flex items-center text-[14px] font-medium text-[var(--accent)] hover:underline rounded-[6px]"
-          >
-            GitHub
-          </a>
+          
+          <div className="flex items-center gap-4">
+            <ThemeToggle />
+            <div className="h-4 w-[1px] bg-white/10 mx-2" />
+            <a 
+              href="https://github.com/yadnesh-thorat" 
+              target="_blank" 
+              rel="noreferrer"
+              className="p-2 text-muted hover:text-foreground transition-colors"
+            >
+              <Github size={20} />
+            </a>
+            <a 
+              href="https://www.linkedin.com/in/yadneshwar-thorat-5581a3259/" 
+              target="_blank" 
+              rel="noreferrer"
+              className="p-2 text-muted hover:text-foreground transition-colors"
+            >
+              <Linkedin size={20} />
+            </a>
+            <a 
+              href="#contact" 
+              className="ml-2 px-5 py-2 rounded-full bg-white text-black text-sm font-bold hover:bg-opacity-90 transition-all active:scale-95"
+            >
+              Hire Me
+            </a>
+          </div>
         </div>
 
         {/* Mobile Menu Button */}
-        <button
-          type="button"
+        <button 
+          className="md:hidden p-2 text-muted hover:text-foreground transition-colors" 
           onClick={() => setIsOpen(!isOpen)}
-          aria-expanded={isOpen}
-          aria-controls="mobile-nav"
-          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="md:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-[6px] text-[var(--ink)] border border-[var(--line)] bg-[var(--surface)]"
         >
-          {isOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+          {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
-      </nav>
+      </div>
 
-      {/* Mobile Drawer */}
-      {isOpen && (
-        <div
-          id="mobile-nav"
-          className="md:hidden border-t border-[var(--line)] bg-[var(--surface)] px-5 py-3 flex flex-col gap-1"
-        >
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              onClick={() => setIsOpen(false)}
-              className="min-h-[44px] px-3 flex items-center text-[16px] font-medium text-[var(--ink)] rounded-[6px] hover:bg-[var(--ground)]"
-            >
-              {link.name}
-            </a>
-          ))}
-          <a
-            href="https://github.com/yadnesh-thorat"
-            target="_blank"
-            rel="noreferrer"
+      {/* Mobile Nav */}
+      <div className={cn(
+        "md:hidden fixed inset-x-0 bg-background/95 backdrop-blur-xl border-b border-white/10 p-6 flex flex-col gap-4 transition-all duration-300 origin-top",
+        isOpen ? "translate-y-0 opacity-100 visible" : "-translate-y-10 opacity-0 invisible"
+      )}>
+        {navLinks.map((link) => (
+          <a 
+            key={link.name} 
+            href={link.href} 
+            className="text-lg font-medium text-muted hover:text-primary py-2 px-4 rounded-lg hover:bg-white/5 transition-all"
             onClick={() => setIsOpen(false)}
-            className="min-h-[44px] px-3 flex items-center text-[16px] font-medium text-[var(--accent)] rounded-[6px]"
           >
-            GitHub
+            {link.name}
           </a>
+        ))}
+        <div className="pt-4 border-t border-white/5 flex items-center justify-between px-4">
+          <div className="flex gap-6">
+            <a href="https://github.com/yadnesh-thorat" target="_blank" rel="noreferrer" className="text-muted"><Github /></a>
+            <a href="https://www.linkedin.com/in/yadneshwar-thorat-5581a3259/" target="_blank" rel="noreferrer" className="text-muted"><Linkedin /></a>
+          </div>
+          <ThemeToggle />
         </div>
-      )}
-    </header>
+      </div>
+    </nav>
   );
 };
 

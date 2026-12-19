@@ -1,214 +1,131 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Mail, Github, Linkedin, Send, MessageSquare, MapPin, ExternalLink } from 'lucide-react';
+import AnimatedSection from './ui/AnimatedSection';
+import GlassCard from './ui/GlassCard';
+import GradientText from './ui/GradientText';
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    inquiryType: 'Full-Time Opportunity',
-    message: '',
-  });
-  const [error, setError] = useState('');
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-      setError('Please enter your name, email address, and message.');
-      return;
-    }
-    setError('');
-    setSubmitted(true);
-  };
-
-  const fieldClass =
-    'w-full min-h-[44px] px-3.5 py-2.5 rounded-[6px] bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] text-[16px] placeholder:text-[var(--muted)] focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2';
-
   return (
-    <section
-      id="contact"
-      style={{ backgroundColor: 'var(--field)', color: 'var(--on-field)' }}
-      className="py-20 sm:py-24"
-    >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left 5 columns: Direct channels */}
-          <div className="lg:col-span-5 space-y-6">
-            <div>
-              <h2
-                className="heading-section mb-3"
-                style={{ color: 'var(--on-field)' }}
-              >
-                Let’s Start a Conversation
-              </h2>
-              <p className="text-body text-white/85 max-w-[44ch]">
-                Open to full-time software engineering roles and focused collaborations. Available for remote work or relocation.
-              </p>
-            </div>
-
-            <dl className="space-y-4 pt-4 border-t border-white/20">
-              <div>
-                <dt className="text-small text-white/75">Direct Email</dt>
-                <dd>
-                  <a
-                    href="mailto:yadneshwarthorat@gmail.com"
-                    className="inline-flex items-center min-h-[44px] text-[17px] font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
-                  >
-                    yadneshwarthorat@gmail.com
-                  </a>
-                </dd>
-              </div>
-              <div>
-                <dt className="text-small text-white/75">Location</dt>
-                <dd className="text-[17px] font-medium text-white">
-                  Pune, Maharashtra, India
-                </dd>
-              </div>
-              <div>
-                <dt className="text-small text-white/75">Profiles</dt>
-                <dd className="flex flex-wrap gap-5 pt-1">
-                  <a
-                    href="https://github.com/yadnesh-thorat"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center min-h-[44px] text-[15px] font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
-                  >
-                    GitHub
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/yadneshwar-thorat-5581a3259/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center min-h-[44px] text-[15px] font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
-                  >
-                    LinkedIn
-                  </a>
-                </dd>
-              </div>
-            </dl>
+    <section id="contact" className="py-32 relative overflow-hidden bg-background">
+      {/* Background Decor */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-primary/5 blur-[150px] rounded-full pointer-events-none" />
+      
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <AnimatedSection className="text-center mb-20 text-center">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-xs font-bold text-green-500 mb-6 uppercase tracking-wider">
+            <MessageSquare size={14} /> Get In Touch
           </div>
-
-          {/* Right 7 columns: Form */}
+          <h2 className="text-4xl md:text-6xl font-black mb-6">
+            Let's Start a <GradientText>Conversation</GradientText>
+          </h2>
+          <p className="text-muted text-lg max-w-2xl mx-auto leading-relaxed">
+            I'm currently open to full-time roles and high-impact freelance collaborations. 
+            Reach out via the form below or through my professional networks.
+          </p>
+        </AnimatedSection>
+        
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Contact Info */}
+          <div className="lg:col-span-5 space-y-8">
+            <AnimatedSection delay={0.1} direction="left">
+               <h3 className="text-2xl font-black mb-4">Contact Information</h3>
+               <p className="text-muted mb-8 italic">"Available for remote-work or relocation to tech hubs."</p>
+               
+               <div className="space-y-6">
+                 <a href="mailto:yadneshwarthorat@gmail.com" className="flex items-center gap-6 group">
+                   <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:border-primary/50 group-hover:bg-primary/5 transition-all">
+                     <Mail size={24} className="text-primary" />
+                   </div>
+                   <div>
+                     <div className="text-[10px] uppercase tracking-widest text-muted font-black">Direct Email</div>
+                     <div className="text-lg font-bold group-hover:text-primary transition-colors">yadneshwarthorat@gmail.com</div>
+                   </div>
+                 </a>
+                 
+                 <div className="flex items-center gap-6 group">
+                   <div className="w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:border-secondary/50 group-hover:bg-secondary/5 transition-all">
+                     <MapPin size={24} className="text-secondary" />
+                   </div>
+                   <div>
+                     <div className="text-[10px] uppercase tracking-widest text-muted font-black">Location</div>
+                     <div className="text-lg font-bold group-hover:text-secondary transition-colors">Pune, Maharashtra, India</div>
+                   </div>
+                 </div>
+               </div>
+               
+               <div className="pt-10 flex gap-4">
+                 <a href="https://github.com/yadnesh-thorat" target="_blank" rel="noreferrer" className="flex-1 p-6 glass rounded-3xl border border-white/5 hover:border-primary/30 hover:bg-white/10 transition-all text-center group">
+                   <Github size={32} className="mx-auto mb-4 text-muted group-hover:text-foreground group-hover:scale-110 transition-all" />
+                   <div className="text-xs font-black uppercase tracking-widest">GitHub</div>
+                 </a>
+                 <a href="https://www.linkedin.com/in/yadneshwar-thorat-5581a3259/" target="_blank" rel="noreferrer" className="flex-1 p-6 glass rounded-3xl border border-white/5 hover:border-secondary/30 hover:bg-white/10 transition-all text-center group">
+                   <Linkedin size={32} className="mx-auto mb-4 text-muted group-hover:text-foreground group-hover:scale-110 transition-all" />
+                   <div className="text-xs font-black uppercase tracking-widest">LinkedIn</div>
+                 </a>
+               </div>
+            </AnimatedSection>
+          </div>
+          
+          {/* Contact Form */}
           <div className="lg:col-span-7">
-            <div className="rounded-[6px] bg-white/10 border border-white/20 p-6 sm:p-8">
-              {submitted ? (
-                <div className="py-8 space-y-4">
-                  <h3 className="text-[22px] font-bold text-white">
-                    Message Prepared
-                  </h3>
-                  <p className="text-body text-white/90 max-w-[52ch]">
-                    Thanks, {formData.name}. Your inquiry is ready—you can also send directly to{' '}
-                    <a
-                      href="mailto:yadneshwarthorat@gmail.com"
-                      className="underline text-white font-semibold"
-                    >
-                      yadneshwarthorat@gmail.com
-                    </a>
-                    .
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setFormData({
-                        name: '',
-                        email: '',
-                        inquiryType: 'Full-Time Opportunity',
-                        message: '',
-                      });
-                    }}
-                    className="min-h-[44px] px-5 py-2.5 rounded-[6px] bg-white text-[var(--field)] font-semibold text-[15px] active:scale-[0.97] transition-transform duration-150"
-                  >
-                    Send Another Message
-                  </button>
-                </div>
-              ) : (
-                <form className="space-y-5" onSubmit={handleSubmit} noValidate>
-                  {error && (
-                    <div
-                      role="alert"
-                      className="rounded-[6px] bg-white text-[#8a1c1c] px-4 py-3 text-small font-medium"
-                    >
-                      {error}
-                    </div>
-                  )}
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-1.5">
-                      <label htmlFor="contact-name" className="block text-small font-medium text-white">
-                        Full Name
-                      </label>
-                      <input
-                        id="contact-name"
-                        type="text"
-                        required
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        placeholder="Yadneshwar Thorat"
-                        className={fieldClass}
+            <AnimatedSection delay={0.2} direction="right">
+              <GlassCard className="p-8 md:p-12 bg-white/[0.03] border-white/10 rounded-[2.5rem]">
+                <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label className="text-[10px] font-black uppercase tracking-widest text-muted ml-2">Full Name</label>
+                      <input 
+                        type="text" 
+                        placeholder="Yadneshwar Thorat" 
+                        className="w-full p-4 bg-white/70 border border-black/10 rounded-2xl focus:border-primary/50 outline-none transition-all placeholder:text-muted/60 text-foreground font-medium"
                       />
                     </div>
-                    <div className="space-y-1.5">
-                      <label htmlFor="contact-email" className="block text-small font-medium text-white">
-                        Email Address
-                      </label>
-                      <input
-                        id="contact-email"
-                        type="email"
-                        required
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        placeholder="hello@example.com"
-                        className={fieldClass}
+                    <div className="space-y-2">
+                       <label className="text-[10px] font-black uppercase tracking-widest text-muted ml-2">Email Address</label>
+                      <input 
+                        type="email" 
+                        placeholder="hello@example.com" 
+                        className="w-full p-4 bg-white/70 border border-black/10 rounded-2xl focus:border-primary/50 outline-none transition-all placeholder:text-muted/60 text-foreground font-medium"
                       />
                     </div>
                   </div>
-
-                  <div className="space-y-1.5">
-                    <label htmlFor="contact-inquiry" className="block text-small font-medium text-white">
-                      Inquiry Type
-                    </label>
-                    <select
-                      id="contact-inquiry"
-                      value={formData.inquiryType}
-                      onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })}
-                      className={fieldClass}
-                    >
+                  
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-muted ml-2">Inquiry Type</label>
+                    <select className="w-full p-4 bg-white/70 border border-black/10 rounded-2xl focus:border-primary/50 outline-none transition-all text-foreground font-medium appearance-none cursor-pointer">
                       <option>Full-Time Opportunity</option>
                       <option>Freelance Project</option>
                       <option>Technical Consultation</option>
                       <option>Other / General</option>
                     </select>
                   </div>
-
-                  <div className="space-y-1.5">
-                    <label htmlFor="contact-message" className="block text-small font-medium text-white">
-                      Your Message
-                    </label>
-                    <textarea
-                      id="contact-message"
-                      required
-                      rows={4}
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      placeholder="Tell me about the role or project..."
-                      className={`${fieldClass} resize-y`}
-                    />
+                  
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-muted ml-2">Your Message</label>
+                    <textarea 
+                      placeholder="Tell me about your project or opportunity..." 
+                      rows="5"
+                      className="w-full p-4 bg-white/70 border border-black/10 rounded-2xl focus:border-primary/50 outline-none transition-all placeholder:text-muted/60 text-foreground font-medium resize-none"
+                    ></textarea>
                   </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                    <button
-                      type="submit"
-                      className="min-h-[44px] px-6 py-2.5 rounded-[6px] bg-white text-[var(--field)] font-semibold text-[15px] hover:bg-white/90 active:scale-[0.97] transition-[transform,background-color] duration-150"
-                    >
-                      Send Message
-                    </button>
-                    <span className="text-small text-white/80">
-                      Typically responds within 24 hours
+                  
+                  <button 
+                    type="submit" 
+                    className="btn-primary w-full py-5 rounded-2xl group relative overflow-hidden"
+                  >
+                    <span className="relative z-10 flex items-center justify-center gap-3 font-black uppercase tracking-widest text-sm text-black">
+                      Send Secure Message <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                     </span>
-                  </div>
+                    <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-10 transition-opacity" />
+                  </button>
+                  
+                  <p className="text-center text-[10px] text-muted/30 uppercase tracking-[0.2em] pt-4">
+                    Typically responds within 24 hours
+                  </p>
                 </form>
-              )}
-            </div>
+              </GlassCard>
+            </AnimatedSection>
           </div>
         </div>
       </div>

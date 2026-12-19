@@ -1,4 +1,9 @@
 import React from 'react';
+import { motion } from 'framer-motion';
+import { Award, CheckCircle2, ShieldCheck, Star, Sparkles } from 'lucide-react';
+import AnimatedSection from './ui/AnimatedSection';
+import GlassCard from './ui/GlassCard';
+import GradientText from './ui/GradientText';
 
 const Certifications = () => {
   const certifications = [
@@ -6,57 +11,84 @@ const Certifications = () => {
       title: 'AI & Machine Learning Full Course',
       issuer: 'IBM SkillsBuild',
       date: '2025',
-      level: 'Advanced',
+      icon: <Award className="text-secondary" size={24} />,
+      badge: 'Advanced'
+    },
+    {
+      title: 'Javascript Essential Training',
+      issuer: 'Linkedin Learning',
+      date: '2024',
+      icon: <Star className="text-primary" size={24} />,
+      badge: 'Core'
     },
     {
       title: 'Artificial Intelligence Fundamentals',
       issuer: 'IBM SkillsBuild',
       date: '2025',
-      level: 'Academic',
-    },
-    {
-      title: 'JavaScript Essential Training',
-      issuer: 'LinkedIn Learning',
-      date: '2024',
-      level: 'Core',
+      icon: <ShieldCheck className="text-accent" size={24} />,
+      badge: 'Academic'
     },
   ];
 
   return (
-    <section
-      id="certifications"
-      className="mx-auto max-w-[1200px] px-5 sm:px-8 pt-20 sm:pt-24 pb-16 sm:pb-20"
-    >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-4">
-          <h2 className="heading-section text-[var(--ink)] mb-3">
-            Certifications
+    <section id="certifications" className="py-32 bg-background/50 relative overflow-hidden">
+      {/* Background Decor */}
+      <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top_left,rgba(99,102,241,0.05),transparent_50%)]" />
+      
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <AnimatedSection className="text-center mb-20 text-center">
+           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-xs font-bold text-accent mb-6 uppercase tracking-wider">
+            <Award size={14} /> Achievements
+          </div>
+          <h2 className="text-4xl md:text-6xl font-black mb-6">
+            Certifications & <GradientText>Honors</GradientText>
           </h2>
-          <p className="text-body text-[var(--muted)]">
-            Verified coursework in AI systems and JavaScript fundamentals.
+          <p className="text-muted text-lg max-w-2xl mx-auto leading-relaxed">
+            Validation of my commitment to continuous learning and technical excellence.
           </p>
-        </div>
-
-        <ul className="lg:col-span-8 divide-y divide-[var(--line)] border-t border-b border-[var(--line)]">
-          {certifications.map((cert) => (
-            <li
-              key={cert.title}
-              className="py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2"
+        </AnimatedSection>
+        
+        <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+          {certifications.map((cert, index) => (
+            <AnimatedSection
+              key={index}
+              delay={index * 0.1}
             >
-              <div>
-                <h3 className="text-[18px] font-bold text-[var(--ink)]">
-                  {cert.title}
-                </h3>
-                <p className="text-small text-[var(--muted)]">
-                  {cert.issuer} · {cert.level}
-                </p>
-              </div>
-              <span className="text-small font-medium tabular-nums text-[var(--muted)] shrink-0">
-                {cert.date}
-              </span>
-            </li>
+              <GlassCard className="p-6 h-full flex items-start gap-6 hover:border-accent/30 hover:bg-white/[0.08] transition-all duration-500 group">
+                <div className="p-4 bg-background rounded-2xl border border-white/5 group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 shadow-xl">
+                  {cert.icon}
+                </div>
+                <div className="flex-grow">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-[10px] font-black uppercase tracking-widest text-accent bg-accent/10 px-2 py-0.5 rounded border border-accent/20">
+                      {cert.badge}
+                    </span>
+                    <span className="text-[10px] font-bold text-muted/50">{cert.date}</span>
+                  </div>
+                  <h3 className="text-lg font-bold text-foreground mb-1 group-hover:text-accent transition-colors">
+                    {cert.title}
+                  </h3>
+                  <p className="text-muted text-sm font-medium mb-4">{cert.issuer}</p>
+                  
+                  <div className="flex items-center gap-2 text-[10px] font-black text-green-500/80 uppercase tracking-tighter">
+                    <CheckCircle2 size={12} /> Verified Achievement
+                  </div>
+                </div>
+              </GlassCard>
+            </AnimatedSection>
           ))}
-        </ul>
+          
+          {/* Custom Accomplishment Card */}
+          <AnimatedSection delay={0.4}>
+             <GlassCard className="p-6 h-full bg-gradient-to-br from-primary/10 to-transparent border-primary/20 flex flex-col justify-center items-center text-center group">
+               <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary mb-4 animate-bounce-slow">
+                 <Sparkles size={24} />
+               </div>
+               <h3 className="text-xl font-black mb-2 italic">Always Improving</h3>
+               <p className="text-muted text-sm"> Currently exploring Web3 protocols and Advanced AI Orchestration.</p>
+             </GlassCard>
+          </AnimatedSection>
+        </div>
       </div>
     </section>
   );
